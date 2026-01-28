@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Moderno Animado - Academia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            background: #f0f2f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #075e54;
+            color: white;
+            padding: 16px 24px;
+            font-size: 22px;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            flex: 1;
+            min-width: 300px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Funil moderno e animado */
+        .funnel {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .funnel-step {
+            flex: 1;
+            padding: 14px 10px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 13px;
+            color: #333;
+            transition: transform .3s, box-shadow .3s, background .3s;
+        }
+
+        .funnel-step:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+        }
+
+        .funnel-step.start {
+            background: #d0f0c0;
+        }
+
+        .funnel-step.objetivo {
+            background: #fef3c7;
+        }
+
+        .funnel-step.apresentacao {
+            background: #ffd6d6;
+        }
+
+        .funnel-step.agendamento {
+            background: #cfe2f3;
+        }
+
+        .funnel-step.confirmado {
+            background: #d9ead3;
+        }
+
+        /* Tabela de leads */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+            text-align: left;
+        }
+
+        tr.lead:hover {
+            background: #f0f8ff;
+            cursor: pointer;
+            transition: background .3s;
+        }
+
+        /* Modal moderno */
+        #historyModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .35);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        #historyModal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        #historyContent {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            width: 420px;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+            transform: translateY(-20px);
+            transition: transform .3s;
+        }
+
+        #historyModal.show #historyContent {
+            transform: translateY(0);
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-weight: bold;
+            color: #075e54;
+            font-size: 20px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.4;
+            max-width: 80%;
+        }
+
+        .user {
+            background: #d0f0c0;
+            text-align: right;
+            align-self: flex-end;
+        }
+
+        .bot {
+            background: #f5f5f5;
+            text-align: left;
+            align-self: flex-start;
+        }
+
+        /* Calendário moderno */
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .day {
+            background: #fff;
+            border-radius: 10px;
+            padding: 8px;
+            min-height: 80px;
+            font-size: 12px;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .day:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+        }
+
+        .event {
+            background: #075e54;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            margin-top: 4px;
+            display: block;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                opacity: 0.8;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Notificações animadas */
+        .notification {
+            background: #e1f5fe;
+            border-left: 4px solid #0277bd;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideIn 0.5s forwards;
+        }
+
+        .notification:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .notification:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .notification:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Dashboard Moderno Animado - Academia Funcional (Demo)</header>
+
+    <div class="container">
+
+        <!-- Funil de vendas -->
+        <div class="card" style="flex: 2;">
+            <h2>Funil de Vendas</h2>
+            <div class="funnel">
+                <div class="funnel-step start" data-stage="start">Início<br>5 leads</div>
+                <div class="funnel-step objetivo" data-stage="objetivo">Objetivo<br>3 leads</div>
+                <div class="funnel-step apresentacao" data-stage="apresentacao">Apresentação<br>2 leads</div>
+                <div class="funnel-step agendamento" data-stage="agendamento">Agendamento<br>1 lead</div>
+                <div class="funnel-step confirmado" data-stage="confirmado">Confirmado<br>0 lead</div>
+            </div>
+
+            <h2>Leads</h2>
+            <table>
+                <tr>
+                    <th>Telefone</th>
+                    <th>Nome</th>
+                    <th>Status</th>
+                    <th>Última Mensagem</th>
+                </tr>
+                <tr class="lead" data-lead="55999999999">
+                    <td>55999999999</td>
+                    <td>—</td>
+                    <td>Objetivo</td>
+                    <td>Quero conhecer a academia</td>
+                </tr>
+                <tr class="lead" data-lead="55998887777">
+                    <td>55998887777</td>
+                    <td>João</td>
+                    <td>Agendamento</td>
+                    <td>Prefiro aulas de manhã</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Calendário -->
+        <div class="card" style="flex: 1;">
+            <h2>Calendário de Aulas (Semana)</h2>
+            <div class="calendar">
+                <div class="day">Seg<br><span class="event">Sede 18h - Funcional</span></div>
+                <div class="day">Ter<br><span class="event">Filial 19h - Funcional</span></div>
+                <div class="day">Qua</div>
+                <div class="day">Qui<br><span class="event">Sede 18h - Funcional</span></div>
+                <div class="day">Sex</div>
+                <div class="day">Sáb<br><span class="event">Filial 9h - Funcional</span></div>
+                <div class="day">Dom</div>
+            </div>
+        </div>
+
+        <!-- Notificações -->
+        <div class="card" style="flex: 1;">
+            <h2>Notificações</h2>
+            <div class="notification">Lead 55999999999 agendou aula na sede às 18h.</div>
+            <div class="notification">Lead 55998887777 confirmou aula na filial às 19h.</div>
+            <div class="notification">E-mail enviado para responsável.</div>
+        </div>
+
+    </div>
+
+    <!-- Modal histórico -->
+    <div id="historyModal">
+        <div id="historyContent">
+            <span class="close" onclick="closeModal()">×</span>
+            <h3>Histórico de Mensagens</h3>
+            <div id="historyMessages"></div>
+        </div>
+    </div>
+
+    <script>
+        // Simulação de histórico de mensagens
+        const historyData = {
+            "55999999999": [
+                { role: "user", content: "Quero conhecer a academia" },
+                { role: "bot", content: "Oi! Que bom falar contigo 😊 O que você busca hoje?" },
+                { role: "user", content: "Saúde e condicionamento" },
+                { role: "bot", content: "Perfeito! Temos treinos funcionais focados nisso." }
+            ],
+            "55998887777": [
+                { role: "user", content: "Prefiro aulas de manhã" },
+                { role: "bot", content: "Ótimo! Temos turma às 9h na filial." },
+                { role: "user", content: "Confirmo presença" },
+                { role: "bot", content: "Aula confirmada! 🙌" }
+            ]
+        };
+
+        // Abrir modal ao clicar no lead
+        document.querySelectorAll('.lead').forEach(row => {
+            row.addEventListener('click', () => {
+                const lead = row.dataset.lead;
+                const container = document.getElementById('historyMessages');
+                container.innerHTML = '';
+                historyData[lead].forEach(msg => {
+                    const div = document.createElement('div');
+                    div.className = 'message ' + msg.role;
+                    div.innerText = msg.content;
+                    container.appendChild(div);
+                });
+                const modal = document.getElementById('historyModal');
+                modal.classList.add('show');
+            });
+        });
+
+        function closeModal() {
+            const modal = document.getElementById('historyModal');
+            modal.classList.remove('show');
+        }
+    </script>
+
+</body>
+
+</html>

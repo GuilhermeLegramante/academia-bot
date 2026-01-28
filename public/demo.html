@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Demo WhatsApp - Academia</title>
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e5ddd5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #chat {
+            width: 360px;
+            height: 640px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+        }
+
+        header {
+            background: #075e54;
+            color: #fff;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        #messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            background: #e5ddd5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .msg {
+            margin: 6px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 80%;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .user {
+            background: #dcf8c6;
+            align-self: flex-end;
+        }
+
+        .bot {
+            background: #fff;
+            align-self: flex-start;
+        }
+
+        #typing {
+            font-size: 12px;
+            color: #555;
+            margin: 5px 10px;
+            display: none;
+        }
+
+        #input {
+            display: flex;
+            border-top: 1px solid #ddd;
+            background: #f0f0f0;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 14px;
+            background: #075e54;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="chat">
+        <header>FORJA - Treinamento Funcional</header>
+
+        <div id="messages"></div>
+        <div id="typing">digitando...</div>
+
+        <div id="input">
+            <input id="text" placeholder="Digite uma mensagem..." />
+            <button onclick="send()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        function addMessage(text, who) {
+            const div = document.createElement('div');
+            div.className = 'msg ' + who;
+            div.innerText = text;
+            document.getElementById('messages').appendChild(div);
+            div.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function send() {
+            const input = document.getElementById('text');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            document.getElementById('typing').style.display = 'block';
+
+            const userId = sessionStorage.getItem('userId') || Math.floor(Math.random() * 1e6);
+            sessionStorage.setItem('userId', userId);
+
+            fetch('/demo-chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    demo: true,
+                    message: message,
+                    phone: 'demo' + userId
+                })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    setTimeout(() => {
+                        document.getElementById('typing').style.display = 'none';
+                        addMessage(data.reply, 'bot');
+                    }, 900);
+                })
+                .catch(() => {
+                    document.getElementById('typing').style.display = 'none';
+                    addMessage('Erro ao responder 😕', 'bot');
+                });
+        }
+    </script>
+
+</body>
+
+</html>
